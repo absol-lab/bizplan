@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="3.8.13">
+<meta name="app-version" content="3.8.14">
 <title>Busilabo</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -72,8 +72,11 @@ input,select,textarea{font:inherit; color:inherit;}
 button:active:not(:disabled){filter:brightness(1.07);}
 header.top{position:fixed; top:0; left:0; right:0; z-index:30; background:var(--bg); border-bottom:1px solid var(--line);}
 .toprow{display:flex; align-items:center; gap:5px; padding:calc(env(safe-area-inset-top, 0px) + 10px) 10px 4px; max-width:720px; margin:0 auto;}
-h1.appname{font-family:var(--sans); font-size:16px; font-weight:700; letter-spacing:.02em; margin:0; white-space:nowrap; flex:none;}
-#syncdot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-left:3px; background:#e5484d; vertical-align:2px; flex:none;}
+h1.appname{font-family:var(--sans); font-size:19px; font-weight:700; letter-spacing:.12em; margin:0; white-space:nowrap; flex:none;}
+h1 .en{color:var(--accent); font-size:.72em; letter-spacing:.22em; margin-left:8px;}
+#syncdot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-left:3px; background:#e5484d; vertical-align:2px; flex:none; cursor:pointer;}
+@keyframes syncpulse{0%,100%{opacity:1}50%{opacity:.3}}
+#syncdot.pulsing{animation:syncpulse 2.2s ease-in-out infinite;}
 .topcount{font-size:12px; color:var(--muted); white-space:nowrap; flex:none;}
 .topsp{flex:1;}
 #syncbar{display:block; width:100%; background:none; border:none; text-align:center; font-size:13px; color:var(--muted); padding:0 16px 6px; min-height:1.2em; letter-spacing:.03em; font-family:inherit; cursor:pointer;}
@@ -312,7 +315,7 @@ body.vt-run{overflow:hidden;}
 .panelnav .back{min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; font-size:calc(var(--fs) * .95); color:var(--muted); font-family:var(--sans); border:1.5px solid var(--lineStrong); border-radius:999px; padding:6px 14px; background:var(--bg);}
 .panelnav .pttl{flex:1; text-align:center; font-weight:700; font-size:calc(var(--fs) * 1.05);}
 .hidden{display:none !important;}
-h1.appname{font-family:var(--headfont); font-weight:700; letter-spacing:.07em;}
+h1.appname{font-family:var(--sans); font-weight:700; letter-spacing:.12em;}
 .dname{font-family:var(--headfont);}
 .biztitle{font-family:var(--headfont); font-weight:700; letter-spacing:.04em;}
 .biztitle{border-left:3px solid var(--accent); padding-left:11px;}
@@ -875,12 +878,11 @@ table.plan td.price{font-weight:700; white-space:nowrap;}
 <div id="verBadge"></div>
 <header class="top">
   <div class="toprow">
-    <h1 class="appname" id="appname">Busilabo</h1><span id="syncdot" title="同期状態：緑＝接続OK／赤＝未接続・エラー"></span>
+    <h1 class="appname" id="appname">Busilabo<span class="en">BUSINESS ATLAS</span></h1><span id="syncdot" title="同期状態：緑＝同期済み／赤＝未同期・エラー／明滅＝同期中（タップで接続・同期）"></span>
     <span class="topcount" id="topcount"></span>
     <span class="topsp"></span>
     <button id="bellbtn" type="button" onclick="openNotif()" aria-label="通知"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.5a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15.5 18 9.5"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="bdot" id="belldot" style="display:none"></span></button>
   </div>
-  <button id="syncbar" type="button"><span>読み込み中…</span></button>
 </header>
 <main id="viewList">
   <div class="home-head" id="homeHead">
@@ -947,7 +949,7 @@ table.plan td.price{font-weight:700; white-space:nowrap;}
 
 <script>
 'use strict';
-var APP_VERSION = '3.8.13';
+var APP_VERSION = '3.8.14';
 /* PARTIAL HOLD (v3.4.1〜、v3.5.0 で範囲を変更): 本人の段階指示で
    表示範囲を絞った状態。目次（ホーム/章ビュー）は廃止のまま。
    v3.5.0 の範囲：ヘッダー（Busilabo＋件数・バージョン・ベル・
@@ -3470,7 +3472,10 @@ function renderSyncStatus(){
   else if(relayReady()) html = '中継の準備OK ・ <span class="sbhint">タップで同期</span>';
   else html = '接続済み ・ <span class="sbhint">タップで同期</span>';
   if(syncNote && !syncRunning && !syncError) html += ' ・ ' + esc(syncNote);
-  $('syncbar').innerHTML = html;
+  /* v3.8.14: the header text bar is gone (dot-only, the shared
+     format) — the same text still mirrors into the settings
+     Drive row via driveval below. */
+  var sbEl = $('syncbar'); if(sbEl) sbEl.innerHTML = html;
   /* the settings block's Drive row mirrors the same state (zukan manner) */
   var dv = $('driveval'); if(dv) dv.textContent = driveValText();
   if(currentTab === 'other' && !detailOpen && !notifOpen){
@@ -3479,12 +3484,15 @@ function renderSyncStatus(){
     var sec = $('relaySecret');
     if(!(sec && (sec.value || document.activeElement === sec))) renderSettings();
   }
-  /* zukan sync dot: green with a live path (relay, or a connected
-     token) and no error */
-  $('syncdot').style.background = (!syncError && (relayReady() || (isConnected() && !!accessToken))) ? '#46a758' : '#e5484d';
+  /* dot states (shared format, v3.8.14): green only when a sync
+     has actually completed with nothing pending; red held for
+     not-synced / error; while syncing the red breathes softly. */
+  var dotEl = $('syncdot');
+  if(syncRunning){ dotEl.style.background = '#e5484d'; dotEl.classList.add('pulsing'); }
+  else { dotEl.classList.remove('pulsing'); dotEl.style.background = (!syncError && pendingCount === 0 && lastSyncAt > 0 && (relayReady() || (isConnected() && !!accessToken))) ? '#46a758' : '#e5484d'; }
   fitHdr();
 }
-$('syncbar').addEventListener('click', function(){
+$('syncdot').addEventListener('click', function(){
   if(syncRunning) return;
   if(relayReady()){ appSync(true); return; }
   if(!isConnected() || (syncError && !accessToken)){ connectDrive(); return; }
