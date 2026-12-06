@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="3.8.14">
+<meta name="app-version" content="3.8.15">
 <title>Busilabo</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -949,7 +949,7 @@ table.plan td.price{font-weight:700; white-space:nowrap;}
 
 <script>
 'use strict';
-var APP_VERSION = '3.8.14';
+var APP_VERSION = '3.8.15';
 /* PARTIAL HOLD (v3.4.1〜、v3.5.0 で範囲を変更): 本人の段階指示で
    表示範囲を絞った状態。目次（ホーム/章ビュー）は廃止のまま。
    v3.5.0 の範囲：ヘッダー（Busilabo＋件数・バージョン・ベル・
@@ -4065,6 +4065,41 @@ document.addEventListener('visibilitychange', function(){
     else trySilentReconnect();
   }
 });
+
+/* ---------- self update (v3.8.15) ----------
+   Musilabo v3.231 と同じ仕組み：起動時と3分ごとに自分の版を確認し、
+   新しい版があれば自動で再読み込みする。再読み込みがキャッシュの旧版を
+   掴んでも飲み込まれないよう、目標版と試行回数を記録して
+   キャッシュを避けるURLで最大3回まで取り直す。確認は先頭4KBだけ。 */
+function updEditing(){
+  var a=document.activeElement;
+  return !!(a && (a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||a.isContentEditable));
+}
+function checkForUpdate(){
+  try{
+    fetch(location.pathname+'?cv='+Date.now(), { cache:'no-store', headers:{ 'Range':'bytes=0-4095' } })
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var m=t.match(/name="app-version" content="([0-9.]+)"/);
+        if(!m) return;
+        var latest=m[1];
+        if(latest===APP_VERSION){
+          try{ sessionStorage.removeItem('biz.updTo'); sessionStorage.removeItem('biz.updTry'); }catch(e){}
+          return;
+        }
+        if(updEditing()) return; /* 入力中は再読み込みしない（次の定期確認で拾う） */
+        var to=null, tries=0;
+        try{ to=sessionStorage.getItem('biz.updTo'); tries=parseInt(sessionStorage.getItem('biz.updTry')||'0',10)||0; }catch(e){}
+        if(to===latest && tries>=3) return;
+        try{ sessionStorage.setItem('biz.updTo', latest); sessionStorage.setItem('biz.updTry', String(to===latest ? tries+1 : 1)); }catch(e){}
+        if(to===latest) location.replace(location.pathname+'?uv='+latest+'&try='+(tries+1));
+        else location.replace(location.pathname+'?u='+Date.now());
+      })
+      .catch(function(){});
+  }catch(e){}
+}
+checkForUpdate();
+setInterval(function(){ if(!document.hidden && !updEditing()) checkForUpdate(); }, 3*60*1000);
 
 /* ---------- boot ---------- */
 fitHdr();
