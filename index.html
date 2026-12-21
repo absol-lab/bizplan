@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="3.8.15">
+<meta name="app-version" content="3.8.16">
 <title>Busilabo</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -68,7 +68,7 @@ html,body{margin:0;padding:0; touch-action:manipulation; /* v2.41: no double-tap
 body{background:var(--bg); color:var(--text); font-family:var(--sans); font-size:15px; line-height:1.65;
   padding-top:var(--hdrh, 0px); padding-bottom:40px; -webkit-text-size-adjust:100%;}
 button{font:inherit; color:inherit; background:none; border:none; cursor:pointer; padding:0; -webkit-appearance:none; appearance:none;}
-input,select,textarea{font:inherit; color:inherit;}
+input,select,textarea{font:inherit; font-size:16px; color:inherit;}
 button:active:not(:disabled){filter:brightness(1.07);}
 header.top{position:fixed; top:0; left:0; right:0; z-index:30; background:var(--bg); border-bottom:1px solid var(--line);}
 .toprow{display:flex; align-items:center; gap:5px; padding:calc(env(safe-area-inset-top, 0px) + 10px) 10px 4px; max-width:720px; margin:0 auto;}
@@ -865,6 +865,9 @@ table.plan td.price{font-weight:700; white-space:nowrap;}
 #otherBody > .syncline.err{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 16px; margin:0 0 26px;}
 .rinput{width:100%; font-size:16px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--text); margin-top:10px; font-family:var(--sans); box-sizing:border-box;}
 .rbtn{margin-top:10px; width:100%; min-height:48px; border-radius:12px; border:1px solid var(--accent); background:none; color:var(--accent); font-size:14px; font-weight:600; font-family:var(--sans); cursor:pointer;}
+.rbtnrow{display:flex; gap:8px; margin-top:10px;}
+.rbtnrow .rbtn{margin-top:0; flex:1; width:auto;}
+.rbtn.primary{background:var(--accent); color:var(--bg); font-weight:700;}
 .rstat{font-size:13px; color:var(--muted); margin-top:8px; line-height:1.55; font-family:var(--sans);}
 /* toast (the zukan app's) */
 #toast{position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom, 0px) + 94px); transform:translateX(-50%); background:var(--text); color:var(--bg); border-radius:999px; padding:10px 20px; font-size:13.5px; z-index:200; display:none; max-width:88vw; text-align:center; font-family:var(--sans);}
@@ -949,7 +952,7 @@ table.plan td.price{font-weight:700; white-space:nowrap;}
 
 <script>
 'use strict';
-var APP_VERSION = '3.8.15';
+var APP_VERSION = '3.8.16';
 /* PARTIAL HOLD (v3.4.1〜、v3.5.0 で範囲を変更): 本人の段階指示で
    表示範囲を絞った状態。目次（ホーム/章ビュー）は廃止のまま。
    v3.5.0 の範囲：ヘッダー（Busilabo＋件数・バージョン・ベル・
@@ -3389,7 +3392,8 @@ async function relayCall(op, name, content, extra){
 }
 function relaySave(url, secret){
   url = String(url || '').trim() || RELAY_URL_DEFAULT; secret = String(secret || '').trim();
-  if(!secret){ toast('シークレットを入力してください'); return false; }
+  if(!secret){ var prev = relayCfg(); if(prev) secret = prev.secret; }
+  if(!secret){ var st0 = $('relayStat'); if(st0) st0.textContent = 'シークレットを入力してください'; toast('シークレットを入力してください'); return false; }
   try{ localStorage.setItem(LS_RELAY, JSON.stringify({ url: url, secret: secret })); }catch(e){}
   renderSyncStatus();
   return true;
@@ -3411,7 +3415,8 @@ async function relaySaveAndTest(){
   if(st) st.textContent = '接続テスト中…';
   try{
     await relayCall('ping');
-    if(st) st.textContent = '接続OK — この端末では Google ログインなしで同期します。';
+    if(currentTab === 'other' && !detailOpen && !notifOpen) renderSettings();
+    var st2 = $('relayStat'); if(st2) st2.textContent = '接続OK — 中継で同期します。';
     appSync(false);
   }catch(e){
     if(st) st.textContent = '接続に失敗しました：' + ((e && e.message) || e);
@@ -3421,15 +3426,13 @@ function relayGroupHTML(){
   var rc = relayCfgInfo();
   var h = '<div class="groupcard">';
   h += '<div class="srow"><span class="ic">' + SICON.web + '</span><span class="lb">中継（ログインなし同期）</span><span class="val">' + (rc ? (rc.adopted ? '図鑑と共有中' : '設定済み') : '未設定') + '</span></div>';
-  if(rc){
-    h += '<div class="rstat">' + (rc.adopted ? '図鑑アプリで設定した中継を、この端末ではそのまま使っています。Googleログインなしで同期します。' : 'この端末では Google ログインなしで同期します。') + '</div>';
-    h += '<button class="rbtn" onclick="relayForget()">この端末では中継を使わない</button>';
-  } else {
-    h += '<input class="rinput" id="relayUrl" type="text" placeholder="https://script.google.com/macros/s/…" autocomplete="off" value="' + esc(RELAY_URL_DEFAULT) + '">';
-    h += '<input class="rinput" id="relaySecret" type="password" placeholder="シークレット" autocomplete="off">';
-    h += '<button class="rbtn" onclick="relaySaveAndTest()">保存してテスト</button>';
-    h += '<div class="rstat" id="relayStat">中継を設定すると、Google ログインなしで同期できます（図鑑アプリと同じ仕組み）。</div>';
-  }
+  h += '<div class="rstat">URL は初期値のまま、シークレットだけ貼ってください。</div>';
+  h += '<input class="rinput" id="relayUrl" type="text" placeholder="中継の URL" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(rc ? rc.url : RELAY_URL_DEFAULT) + '">';
+  h += '<input class="rinput" id="relaySecret" type="password" placeholder="' + (rc ? '設定済み（変更するときだけ入力）' : 'シークレット') + '" autocomplete="off" autocapitalize="off" spellcheck="false">';
+  h += '<div class="rbtnrow"><button class="rbtn primary" onclick="relaySaveAndTest()">保存して接続テスト</button>';
+  if(rc) h += '<button class="rbtn" onclick="relayForget()">中継を解除</button>';
+  h += '</div>';
+  h += '<div class="rstat" id="relayStat">' + (rc ? '設定済みです。' : '未設定です（この間は端末内に保存されます）。') + '</div>';
   h += '</div>';
   return h;
 }
