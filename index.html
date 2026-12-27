@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="4.0.0">
+<meta name="app-version" content="4.0.1">
 <title>Busilabo</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -900,6 +900,15 @@ table.plan td.price{font-weight:700; white-space:nowrap;}
 .readnav button{flex:1; min-height:52px; border-radius:12px; border:1px solid var(--accent); background:none; color:var(--accent); font-size:14px; font-weight:700; font-family:var(--sans); cursor:pointer; padding:8px 10px; line-height:1.4;}
 .readnav button.primary{background:var(--accent); color:var(--bg);}
 .readnav button[disabled]{border-color:var(--line); color:var(--muted); background:var(--bg2); cursor:default;}
+/* v4.0.1: 参考アカウント（第3課の末尾。課カードと同じ面・寸法で、
+   名前＋Instagramアイコン＋最小メタだけ。押すとアカウントへ） */
+.refacct{display:flex; align-items:center; gap:14px; margin:22px 0 0; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; color:var(--text); text-decoration:none; font-family:var(--sans); -webkit-tap-highlight-color:transparent; box-sizing:border-box;}
+.refacct .ra-ic{flex:none; width:40px; height:40px; border-radius:999px; border:1.5px solid var(--accent); color:var(--accent); display:flex; align-items:center; justify-content:center;}
+.refacct .ra-ic svg{width:21px; height:21px;}
+.refacct .ra-main{flex:1; min-width:0;}
+.refacct .ra-name{font-size:16.5px; font-weight:700; line-height:1.4;}
+.refacct .ra-meta{font-size:12.5px; color:var(--muted); margin-top:2px; line-height:1.45;}
+.refacct .ra-chev{flex:none; color:var(--muted); font-size:20px;}
 .dgcards figure.work.read figcaption .nm::after{content:' ✓'; color:var(--accent);}
 </style>
 </head>
@@ -978,7 +987,7 @@ table.plan td.price{font-weight:700; white-space:nowrap;}
 
 <script>
 'use strict';
-var APP_VERSION = '4.0.0';
+var APP_VERSION = '4.0.1';
 /* PARTIAL HOLD (v3.4.1〜、v3.5.0 で範囲を変更): 本人の段階指示で
    表示範囲を絞った状態。目次（ホーム/章ビュー）は廃止のまま。
    v3.5.0 の範囲：ヘッダー（Busilabo＋件数・バージョン・ベル・
@@ -2097,6 +2106,22 @@ function decorateLessonNav(gi){
     ? '<button type="button" class="primary" data-lesson-nav="' + (gi + 1) + '">次の課へ ›</button>'
     : '<button type="button" disabled>最後の課</button>';
   nav.innerHTML = prev + next;
+  /* v4.0.1: 第3課「集客の6種類」の末尾に参考アカウントを置く。
+     アプリ側の静的リンク（データには書かない）。型の見本として置き、
+     数字はたとえで実測ではない点はメタに明記する。 */
+  if(titles[gi].indexOf('第3課') === 0 && !panel.querySelector('.refacct')){
+    var ref = document.createElement('a');
+    ref.className = 'refacct';
+    ref.href = 'https://www.instagram.com/2min_business';
+    ref.target = '_blank';
+    ref.rel = 'noopener';
+    ref.setAttribute('aria-label', 'Instagramで2分経営学を開く');
+    ref.innerHTML = '<span class="ra-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg></span>' +
+      '<span class="ra-main"><span class="ra-name">2分経営学｜世界の仕組みを解説</span>' +
+      '<span class="ra-meta" style="display:block">@2min_business ・ フォロワー8,167人 ・ 投稿68件（2026-12-28）<br>毎日30〜40秒のリールで経営の仕組みを1つ解説。逆説の冒頭→チェック3つ→今日やること1つ、の型の見本。数字はたとえで実測ではない</span></span>' +
+      '<span class="ra-chev" aria-hidden="true">›</span>';
+    panel.appendChild(ref);
+  }
   panel.appendChild(nav);
 }
 function renderTabGrid(){
