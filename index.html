@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="4.0.6">
+<meta name="app-version" content="4.0.7">
 <title>Busilabo</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -979,6 +979,7 @@ table.plan td.price{font-weight:700; white-space:nowrap;}
     <button type="button" class="pilltab" data-tab="textbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.2 5 8 4.5 5 4.5v13.2c3 0 5.2.5 7 1.7 1.8-1.2 4-1.7 7-1.7V4.5c-3 0-5.2.5-7 1.7z"/><path d="M12 6.2v13.2"/></svg><span class="pl">教科書</span></button>
     <button type="button" class="pilltab" data-tab="business"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5V19.5H20"/><path d="M8.3 16v-4.5M12.3 16V8M16.3 16v-2.5"/></svg><span class="pl">ビジネス</span></button>
     <button type="button" class="pilltab" data-tab="dict"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h13.5v15H5z"/><path d="M5 4.5v15M9 8.5h6M9 12h6"/></svg><span class="pl">辞典</span></button>
+    <button type="button" class="pilltab" data-tab="watch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span class="pl">要チェック</span></button>
     <button type="button" class="pilltab" data-tab="other"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="pl">その他</span></button>
   </div>
 </nav>
@@ -987,7 +988,7 @@ table.plan td.price{font-weight:700; white-space:nowrap;}
 
 <script>
 'use strict';
-var APP_VERSION = '4.0.6';
+var APP_VERSION = '4.0.7';
 /* PARTIAL HOLD (v3.4.1〜、v3.5.0 で範囲を変更): 本人の段階指示で
    表示範囲を絞った状態。目次（ホーム/章ビュー）は廃止のまま。
    v3.5.0 の範囲：ヘッダー（Busilabo＋件数・バージョン・ベル・
@@ -1138,9 +1139,9 @@ var SEED = {
   "updated_at": "2026-11-21T17:18:52+09:00"
  },
  "retrieved_at": {
-  "user_local": "2026-12-29T20:25:10.957+09:00",
+  "user_local": "2026-12-30T16:36:07.608+09:00",
   "user_timezone": "Asia/Tokyo",
-  "utc": "2026-12-29T11:25:10.957Z"
+  "utc": "2026-12-30T07:36:07.608Z"
  },
  "sections": [
   {
@@ -1604,9 +1605,37 @@ var SEED = {
    "themeClass": "t-business",
    "title": "教科書：稼ぎの仕組み",
    "updated_at": "2026-12-29T20:25:09+09:00"
+  },
+  {
+   "badgeClass": "",
+   "badgeText": "",
+   "char": "学",
+   "html": "<div class=\"detail-head\"><h2>Grok University</h2></div>\n        <p class=\"sec-lead\">SpaceXSI公式の無料AI大学。チャットの使い方ではなく、複数のAI部下を指揮する側の教材が中心。</p>\n        <div class=\"card\">\n          <h3>何なのか・使える所</h3>\n          <p>Grokの開発元（SpaceXSI）が2026-12-07にベータ開始した公式の無料講座集。講座22件、学費なし。3経路（AI Fluency 3件／Grok Bot 12件／Grok Build 7件）に分かれている。</p>\n          <ul>\n            <li><strong>AI Foundationsは道具非依存</strong>：モデル選択・幻覚検知・トークンコスト・文脈管理。Muse運用にもそのまま効く。最先端の物差しが公式・無料で手に入る</li>\n            <li><strong>Directing Agents／Rules, Skills, and MCPs</strong>は、うちのLabo分割・スキル・恒常ルール運用と同型。他社の公式整理と比較して穴を見つけられる</li>\n            <li><strong>Model Selection and Token Efficiency</strong>はトークン節約の恒常ルールに直結</li>\n            <li>バッジ4件は履歴書に載せられる（稼ぐ方向の実績材料。ただし受験期に優先度は低い）</li>\n          </ul>\n        </div>\n        <div class=\"card\">\n          <h3>受講順（この3つだけ）</h3>\n          <p>全部やる必要はない。順番はこの3つ。</p>\n          <div class=\"flow\"><span>1. AI Foundations</span><i>→</i><span>2. Directing Agents</span><i>→</i><span>3. Rules, Skills, and MCPs</span></div>\n          <ul>\n            <li><strong>AI Foundations</strong>：土台。道具に依存しない考え方</li>\n            <li><strong>Directing Agents</strong>：部下指揮。今のLabo運用の答え合わせ</li>\n            <li><strong>Rules, Skills, and MCPs</strong>：ルールとスキルの設計</li>\n          </ul>\n          <a class=\"refacct\" href=\"https://learn.grok.com/courses/ai-foundations\" target=\"_blank\" rel=\"noopener\" aria-label=\"AI Foundationsを開く\"><span class=\"ra-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6.2C10.2 5 8 4.5 5 4.5v13.2c3 0 5.2.5 7 1.7 1.8-1.2 4-1.7 7-1.7V4.5c-3 0-5.2.5-7 1.7z\"/><path d=\"M12 6.2v13.2\"/></svg></span><span class=\"ra-main\"><span class=\"ra-name\">AI Foundations</span><span class=\"ra-meta\" style=\"display:block\">learn.grok.com ・ まずこれ。土台、道具非依存</span></span><span class=\"ra-chev\" aria-hidden=\"true\">›</span></a>\n          <a class=\"refacct\" href=\"https://learn.grok.com/courses/directing-agents\" target=\"_blank\" rel=\"noopener\" aria-label=\"Directing Agentsを開く\"><span class=\"ra-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6.2C10.2 5 8 4.5 5 4.5v13.2c3 0 5.2.5 7 1.7 1.8-1.2 4-1.7 7-1.7V4.5c-3 0-5.2.5-7 1.7z\"/><path d=\"M12 6.2v13.2\"/></svg></span><span class=\"ra-main\"><span class=\"ra-name\">Directing Agents</span><span class=\"ra-meta\" style=\"display:block\">learn.grok.com ・ 部下指揮、Labo運用の答え合わせ</span></span><span class=\"ra-chev\" aria-hidden=\"true\">›</span></a>\n          <a class=\"refacct\" href=\"https://learn.grok.com/courses/rules-skills-and-mcps\" target=\"_blank\" rel=\"noopener\" aria-label=\"Rules, Skills, and MCPsを開く\"><span class=\"ra-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6.2C10.2 5 8 4.5 5 4.5v13.2c3 0 5.2.5 7 1.7 1.8-1.2 4-1.7 7-1.7V4.5c-3 0-5.2.5-7 1.7z\"/><path d=\"M12 6.2v13.2\"/></svg></span><span class=\"ra-main\"><span class=\"ra-name\">Rules, Skills, and MCPs</span><span class=\"ra-meta\" style=\"display:block\">learn.grok.com ・ ルールとスキル設計</span></span><span class=\"ra-chev\" aria-hidden=\"true\">›</span></a>\n          <a class=\"refacct\" href=\"https://learn.grok.com/\" target=\"_blank\" rel=\"noopener\" aria-label=\"Grok University公式を開く\"><span class=\"ra-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6.2C10.2 5 8 4.5 5 4.5v13.2c3 0 5.2.5 7 1.7 1.8-1.2 4-1.7 7-1.7V4.5c-3 0-5.2.5-7 1.7z\"/><path d=\"M12 6.2v13.2\"/></svg></span><span class=\"ra-main\"><span class=\"ra-name\">Grok University 公式トップ</span><span class=\"ra-meta\" style=\"display:block\">learn.grok.com ・ SpaceXSI公式、講座22件、学費なし</span></span><span class=\"ra-chev\" aria-hidden=\"true\">›</span></a>\n        </div>\n        <div class=\"card\">\n          <h3>弱い所</h3>\n          <ul>\n            <li>Grok Bot／Grok Buildの実習は自社製品前提。講座無料は製品無料ではない。実習には製品側の利用条件・費用が別途かかる可能性がある</li>\n            <li>英語のみ</li>\n            <li>バッジ・進捗管理・ウェビナーは無料アカウント登録が必要。アカウント登録はしていない（翔万判断）</li>\n            <li>ベータで目次は変動中（21件→22件）</li>\n            <li>類似のファンサイト grokuniversity.com は非公式。公式は learn.grok.com のみ</li>\n          </ul>\n        </div>\n        <div class=\"card\">\n          <h3>Learn AI From Zeroと何が違うか</h3>\n          <p><strong>Grok Universityは公式・エージェント運用の型</strong>を学ぶ場所。開発元自身の整理で、部下を指揮する側の設計が中心。</p>\n          <p><strong>Learn AI From Zeroは無料教材の順路目次</strong>。有名な無料教材51講座を順番に並べた全体像で、後半（Part5 Agents／Part6 Ship it／Part7 Images, voice and more）が実務の棚。</p>\n          <p>型を公式で固めるならGrok University、全体像と順路を眺めるならLearn AI From Zero。どちらも「学ぶコストが下がった」流れで、教科書第13課のStudy With AIと同じ棚にある。</p>\n        </div>\n        <div class=\"note\"><strong>意味と接続</strong>：Study With AI（第13課）と同じ「学ぶコストが下がった」流れ。エージェント運用の型は候補D業務自動化と協議の結論「有料の小さな依頼からアプリ化」に直結する。部下を指揮する設計そのものが、売れる仕事の型になる。</div>\n        <p class=\"firststep\"><strong>今日やること1つ：</strong>AI Foundationsの目次だけ開いて見る。12ヶ月全部読まなくていい。最初の講座が受験年の時間に収まるかだけ判定する（2件合わせてこれ1つ）。</p>\n        <p class=\"sources\">出典：公式（<a href=\"https://learn.grok.com/\" target=\"_blank\" rel=\"noopener\">learn.grok.com</a>、SpaceXSI公式、2026-12-07ベータ開始、講座22件は2026-12-30確認）と紹介投稿（<a href=\"https://x.com/jonnyhlkw/status/2137556680930201984\" target=\"_blank\" rel=\"noopener\">x.com/jonnyhlkw/status/2137556680930201984</a>）。記事本文の精読は未実施（目次・説明文・第三者報道で確認）。画像は転載していない。アカウント登録はしていない。</p>",
+   "id": "grokuniversity",
+   "meta": "SpaceXSI公式。エージェント運用の型を無料で学ぶ",
+   "num": "34",
+   "tab": "watch",
+   "tag": "無料AI大学・講座22件",
+   "themeClass": "t-business",
+   "title": "Grok University",
+   "updated_at": "2026-12-30T16:36:05+09:00"
+  },
+  {
+   "badgeClass": "",
+   "badgeText": "",
+   "char": "順",
+   "html": "<div class=\"detail-head\"><h2>Learn AI From Zero</h2></div>\n        <p class=\"sec-lead\">無料51講座を順路に並べた目次。何をどの順でやるかの骨格が1枚で見える。</p>\n        <div class=\"card\">\n          <h3>何なのか・使える所</h3>\n          <p>無料51講座を7つのPartの順路に並べた、本形式の目次そのものが使える。中身は実在の定番無料教材ばかりで裏が取れている（CS50 Python、freeCodeCamp、Elements of AI、KarpathyのNeural Networks: Zero to Hero、Anthropic Courses、Claude Cookbooksなど）。</p>\n          <div class=\"flow\"><span>Part1 Learn to code</span><i>→</i><span>Part2 AI basics</span><i>→</i><span>Part3 Language models</span><i>→</i><span>Part4 Build</span><i>→</i><span>Part5 Agents</span><i>→</i><span>Part6 Ship it</span><i>→</i><span>Part7 Images, voice and more</span></div>\n        </div>\n        <div class=\"card\">\n          <h3>刺さるのは後半</h3>\n          <ul>\n            <li><strong>Part5 Agents</strong>：エージェントの実務</li>\n            <li><strong>Part6 Ship it</strong>：作って出す側の実務</li>\n            <li><strong>Part7 Images, voice and more</strong>：画像・音声。DamplowやN.A.G.I.に直結する棚</li>\n          </ul>\n          <p>前半は既に知っている・使っているものが大半。順路の到達点として後半だけ拾えば足りる。</p>\n        </div>\n        <div class=\"card\">\n          <h3>弱い所</h3>\n          <ul>\n            <li>配布ページはフォローゲート付き（投稿リンクを貼る＋@n0tismaをフォローしないと中身が開かない）。フォローはしていない（状態変更は翔万判断）。本文PDFは未取得で、目次画像からの確認まで</li>\n            <li>新規の教材・道具・コードは無く、有名無料教材の再編集</li>\n            <li>「51講座」は収集の罠になりやすい。受験期に全部やるものではない</li>\n            <li>英語教材中心。「2027年に稼げる」という煽り文句に根拠はない</li>\n          </ul>\n          <a class=\"refacct\" href=\"https://notisma.pages.dev\" target=\"_blank\" rel=\"noopener\" aria-label=\"Learn AI From Zero配布ページを開く\"><span class=\"ra-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6.2C10.2 5 8 4.5 5 4.5v13.2c3 0 5.2.5 7 1.7 1.8-1.2 4-1.7 7-1.7V4.5c-3 0-5.2.5-7 1.7z\"/><path d=\"M12 6.2v13.2\"/></svg></span><span class=\"ra-main\"><span class=\"ra-name\">Learn AI From Zero 配布ページ</span><span class=\"ra-meta\" style=\"display:block\">notisma.pages.dev ・ フォローゲート付き。本文PDF未取得</span></span><span class=\"ra-chev\" aria-hidden=\"true\">›</span></a>\n        </div>\n        <div class=\"card\">\n          <h3>Grok Universityと何が違うか</h3>\n          <p><strong>Learn AI From Zeroは無料教材の順路目次</strong>で、全体像と後半の実務の棚を見る場所。</p>\n          <p><strong>Grok Universityは公式・エージェント運用の型</strong>を学ぶ場所。開発元自身の整理で、部下を指揮する側の設計が中心。</p>\n          <p>全体像を眺めるならこちら、型を公式で固めるならGrok University。今日やること1つはGrok University側に置いた（AI Foundationsの目次だけ見る）。こちらは必要になった時に該当Partだけ拾う。</p>\n        </div>\n        <p class=\"sources\">出典：入口投稿（<a href=\"https://x.com/nicosbuild/status/2137655289730015311\" target=\"_blank\" rel=\"noopener\">x.com/nicosbuild/status/2137655289730015311</a>）→引用元（<a href=\"https://x.com/n0tisma/status/2137518929975357880\" target=\"_blank\" rel=\"noopener\">x.com/n0tisma/status/2137518929975357880</a>）→配布（<a href=\"https://notisma.pages.dev\" target=\"_blank\" rel=\"noopener\">notisma.pages.dev</a>）。2026-12-29監査。本文PDFは未取得、フォローはしていない。画像は転載していない。</p>",
+   "id": "learnaizero",
+   "meta": "無料51講座の順路目次。刺さるのは後半Part5〜7",
+   "num": "35",
+   "tab": "watch",
+   "tag": "無料51講座の順路",
+   "themeClass": "t-business",
+   "title": "Learn AI From Zero",
+   "updated_at": "2026-12-30T16:36:05+09:00"
   }
  ],
- "updatedAt": "2026-12-29T20:25:09+09:00",
+ "updatedAt": "2026-12-30T16:36:05+09:00",
  "version": 1
 };
 
@@ -1916,10 +1945,10 @@ document.addEventListener('click', function(e){
    a tab page's own ‹ 目次 pill walks back. A detail returns to
    whichever list it was opened from — openDetail no longer
    re-points the list at the section's chapter. */
-var TABS = ['textbook', 'business', 'dict', 'other']; /* v4.0.0: 教科書を独立タブに。アート／マネーはデータ保持のまま表示から外した */
-var TAB_NAMES = { textbook: '教科書', business: 'ビジネス', art: 'アートビジネス', money: 'マネーリテラシー', dict: '辞典', other: 'その他' };
-var TAB_BY_ID = { textbook: 'textbook', bizlist: 'business', appbiz: 'business', store: 'business', affiliate: 'business', traffic: 'business', digital: 'business', story: 'business', makefun: 'business', note: 'business', lifecycle: 'business', forms: 'business', business: 'business', pipeline: 'business', pioneers: 'business', rules: 'business', ideas: 'business', pending: 'business', art: 'art', artforms: 'art', demand: 'art', narrative: 'art', workforms: 'art', artindustry: 'art', literacy: 'money', money: 'money', numbers: 'money', assets: 'money', dict: 'dict', dreams: 'other' };
-var TAB_ORDER = { textbook: ['textbook'], business: ['bizlist', 'appbiz', 'store', 'affiliate', 'traffic', 'digital', 'story', 'makefun', 'note', 'lifecycle', 'forms', 'business', 'pipeline', 'pioneers', 'rules', 'ideas', 'pending'], art: ['demand', 'narrative', 'workforms', 'artindustry', 'art', 'artforms'], money: ['literacy', 'money', 'numbers', 'assets'], dict: ['dict'], other: ['dreams'] };
+var TABS = ['textbook', 'business', 'dict', 'watch', 'other']; /* v4.0.7: 要チェックを辞典とその他の間に新設。その他（設定）は右端のまま */ /* v4.0.0: 教科書を独立タブに。アート／マネーはデータ保持のまま表示から外した */
+var TAB_NAMES = { textbook: '教科書', business: 'ビジネス', art: 'アートビジネス', money: 'マネーリテラシー', dict: '辞典', watch: '要チェック', other: 'その他' };
+var TAB_BY_ID = { textbook: 'textbook', bizlist: 'business', appbiz: 'business', store: 'business', affiliate: 'business', traffic: 'business', digital: 'business', story: 'business', makefun: 'business', note: 'business', lifecycle: 'business', forms: 'business', business: 'business', pipeline: 'business', pioneers: 'business', rules: 'business', ideas: 'business', pending: 'business', art: 'art', artforms: 'art', demand: 'art', narrative: 'art', workforms: 'art', artindustry: 'art', literacy: 'money', money: 'money', numbers: 'money', assets: 'money', dict: 'dict', grokuniversity: 'watch', learnaizero: 'watch', dreams: 'other' };
+var TAB_ORDER = { textbook: ['textbook'], business: ['bizlist', 'appbiz', 'store', 'affiliate', 'traffic', 'digital', 'story', 'makefun', 'note', 'lifecycle', 'forms', 'business', 'pipeline', 'pioneers', 'rules', 'ideas', 'pending'], art: ['demand', 'narrative', 'workforms', 'artindustry', 'art', 'artforms'], money: ['literacy', 'money', 'numbers', 'assets'], dict: ['dict'], watch: ['grokuniversity', 'learnaizero'], other: ['dreams'] };
 function secTab(sec){ return (sec && TAB_BY_ID[sec.id]) || 'other'; }
 function tabSections(t){
   var mine = {};
