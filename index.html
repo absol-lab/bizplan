@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="4.0.7">
+<meta name="app-version" content="4.0.8">
 <title>Busilabo</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -988,7 +988,7 @@ table.plan td.price{font-weight:700; white-space:nowrap;}
 
 <script>
 'use strict';
-var APP_VERSION = '4.0.7';
+var APP_VERSION = '4.0.8';
 /* PARTIAL HOLD (v3.4.1〜、v3.5.0 で範囲を変更): 本人の段階指示で
    表示範囲を絞った状態。目次（ホーム/章ビュー）は廃止のまま。
    v3.5.0 の範囲：ヘッダー（Busilabo＋件数・バージョン・ベル・
@@ -1139,9 +1139,9 @@ var SEED = {
   "updated_at": "2026-11-21T17:18:52+09:00"
  },
  "retrieved_at": {
-  "user_local": "2026-12-30T16:36:07.608+09:00",
+  "user_local": "2026-12-31T00:29:38.879+09:00",
   "user_timezone": "Asia/Tokyo",
-  "utc": "2026-12-30T07:36:07.608Z"
+  "utc": "2026-12-30T15:29:38.879Z"
  },
  "sections": [
   {
@@ -1633,9 +1633,23 @@ var SEED = {
    "themeClass": "t-business",
    "title": "Learn AI From Zero",
    "updated_at": "2026-12-30T16:36:05+09:00"
+  },
+  {
+   "badgeClass": "",
+   "badgeText": "",
+   "char": "検",
+   "html": "<div class=\"detail-head\"><h2>検収の型（muse-notify-relay）</h2></div>\n        <p class=\"sec-lead\">「Museはバカだから他エージェントと分担させる」。完了の自己申告を信じず、証拠と照合してから受け取る運用の実物。</p>\n        <div class=\"card\">\n          <h3>何なのか・使える所</h3>\n          <p>nya3_neko2（nyanko3141592）の運用記録と公開リポジトリ。Museが方針と検収を担い、実装は別エージェント（T3 Codeのレーン＝Codex等）に分担させる。終わったら元のチャットへ通知が戻り、Museは実物を完了条件と照らし合わせてから報告する。この確認を「検収」と呼ぶ。</p>\n          <div class=\"flow\"><span>依頼と方針</span><i>→</i><span>完了条件つき作業リスト</span><i>→</i><span>別エージェントが実装</span><i>→</i><span>証拠と照合して通知</span><i>→</i><span>検収して報告</span></div>\n          <ul>\n            <li><strong>完了条件を先に試せる形にする</strong>：メモ検索なら「『旅行』で検索して、タイトルにあるA・本文だけのB・どちらにもないCを用意し、結果はB、Aの2件だけになること」まで書いてから発注する。条件の案はAIが出し、抜けを補うのが指揮側</li>\n            <li><strong>自己申告で完了にしない</strong>：通知は「完了／証拠未確認／停止／失敗」の4種で、完了と名乗れるのは実行状態と今回の記録・成果物を照合できた時だけ。記録が確認できなければ「証拠未確認」で止まる</li>\n            <li><strong>入力待ちを停止と誤認しない</strong>：実行中・入力待ちは通知を保留する。以前は入力待ちを停止と扱い、再開後の完了を見逃していた、という失敗から直した形</li>\n            <li><strong>監視が途切れても拾い直す</strong>：10分ごとの定期照合で登録済み依頼を再確認し、常駐サービス自体も点検する。応答が途切れた時は二重配達を避けて未着確認まで再送しない</li>\n          </ul>\n          <a class=\"refacct\" href=\"https://gist.github.com/nyanko3141592/d93fa1dd95e72413d3479f94e9aefcd6\" target=\"_blank\" rel=\"noopener\" aria-label=\"運用Gistを開く\"><span class=\"ra-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6.2C10.2 5 8 4.5 5 4.5v13.2c3 0 5.2.5 7 1.7 1.8-1.2 4-1.7 7-1.7V4.5c-3 0-5.2.5-7 1.7z\"/><path d=\"M12 6.2v13.2\"/></svg></span><span class=\"ra-main\"><span class=\"ra-name\">運用Gist（検収の型）</span><span class=\"ra-meta\" style=\"display:block\">gist.github.com ・ まずこれ。流れと失敗談まで読める</span></span><span class=\"ra-chev\" aria-hidden=\"true\">›</span></a>\n          <a class=\"refacct\" href=\"https://github.com/nyanko3141592/muse-notify-relay\" target=\"_blank\" rel=\"noopener\" aria-label=\"リポジトリを開く\"><span class=\"ra-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6.2C10.2 5 8 4.5 5 4.5v13.2c3 0 5.2.5 7 1.7 1.8-1.2 4-1.7 7-1.7V4.5c-3 0-5.2.5-7 1.7z\"/><path d=\"M12 6.2v13.2\"/></svg></span><span class=\"ra-main\"><span class=\"ra-name\">muse-notify-relay リポジトリ</span><span class=\"ra-meta\" style=\"display:block\">github.com ・ 実物。macOS常駐の中継サービス</span></span><span class=\"ra-chev\" aria-hidden=\"true\">›</span></a>\n        </div>\n        <div class=\"card\">\n          <h3>翔万の世界に持ち込むと</h3>\n          <ul>\n            <li><strong>Damplow／アプリ出荷</strong>：「出荷した」を信じず、ライブの版札・バイト一致・スクショ目視まで照合してから完了と言う、今の運用の裏付け。完了条件を発注前に試せる形で書く所が一番の移植点</li>\n            <li><strong>稼ぐ</strong>：候補D業務自動化の納品検収そのもの。「売れた仕事」の品質保証を型にできれば、単価の根拠になる</li>\n            <li><strong>絵・受験</strong>：絵の手順も「何ができたら合格か」を先に決めてから描く検収型にできる。受験は実技の自己採点を証拠（写真・時間・枚数）と照合する形</li>\n          </ul>\n        </div>\n        <div class=\"card\">\n          <h3>弱い所</h3>\n          <ul>\n            <li>実物はmacOS常駐＋T3 Code＋Muse Gadget SDKトークン＋初回Bluetoothペアリングが前提。翔万の環境（iPhone中心、MacBook画面割れ）ではそのまま使えない。移植できるのは道具ではなく型の方</li>\n            <li>完了条件の生成はGeminiへ入力が送られ、履歴はMacに平文で残る。秘密情報は入れない前提</li>\n            <li>検証7/7・9/9や本番稼働中は作者の申告で、第三者検証ではない</li>\n          </ul>\n        </div>\n        <div class=\"note\"><strong>意味と接続</strong>：教科書の「完成は初稿、辛口批評でもう一周」と同じ方向で、こちらは機械の照合で完了の嘘を止める側。部下を増やすほど検収の型が要る、という順番が要点。</div>\n        <p class=\"firststep\"><strong>今日やること1つ：</strong>Gistの「通知を受けてからが検収」の所だけ読む。全部読まなくていい。次の出荷で完了条件を1つ先に書けるかだけ判定する。</p>\n        <p class=\"sources\">出典：運用Gist（<a href=\"https://gist.github.com/nyanko3141592/d93fa1dd95e72413d3479f94e9aefcd6\" target=\"_blank\" rel=\"noopener\">gist.github.com/nyanko3141592</a>）と公開リポジトリ（<a href=\"https://github.com/nyanko3141592/muse-notify-relay\" target=\"_blank\" rel=\"noopener\">github.com/nyanko3141592/muse-notify-relay</a>）。2026-12-31に両方読んで収録。外部の指示文は実行していない。画像は転載していない。</p>",
+   "id": "notifyrelay",
+   "meta": "完了を信じない検収の型。分担と照合の運用記録",
+   "num": "36",
+   "tab": "watch",
+   "tag": "検収・運用",
+   "themeClass": "t-business",
+   "title": "検収の型（muse-notify-relay）",
+   "updated_at": "2026-12-31T00:29:37+09:00"
   }
  ],
- "updatedAt": "2026-12-30T16:36:05+09:00",
+ "updatedAt": "2026-12-31T00:29:37+09:00",
  "version": 1
 };
 
@@ -1947,8 +1961,8 @@ document.addEventListener('click', function(e){
    re-points the list at the section's chapter. */
 var TABS = ['textbook', 'business', 'dict', 'watch', 'other']; /* v4.0.7: 要チェックを辞典とその他の間に新設。その他（設定）は右端のまま */ /* v4.0.0: 教科書を独立タブに。アート／マネーはデータ保持のまま表示から外した */
 var TAB_NAMES = { textbook: '教科書', business: 'ビジネス', art: 'アートビジネス', money: 'マネーリテラシー', dict: '辞典', watch: '要チェック', other: 'その他' };
-var TAB_BY_ID = { textbook: 'textbook', bizlist: 'business', appbiz: 'business', store: 'business', affiliate: 'business', traffic: 'business', digital: 'business', story: 'business', makefun: 'business', note: 'business', lifecycle: 'business', forms: 'business', business: 'business', pipeline: 'business', pioneers: 'business', rules: 'business', ideas: 'business', pending: 'business', art: 'art', artforms: 'art', demand: 'art', narrative: 'art', workforms: 'art', artindustry: 'art', literacy: 'money', money: 'money', numbers: 'money', assets: 'money', dict: 'dict', grokuniversity: 'watch', learnaizero: 'watch', dreams: 'other' };
-var TAB_ORDER = { textbook: ['textbook'], business: ['bizlist', 'appbiz', 'store', 'affiliate', 'traffic', 'digital', 'story', 'makefun', 'note', 'lifecycle', 'forms', 'business', 'pipeline', 'pioneers', 'rules', 'ideas', 'pending'], art: ['demand', 'narrative', 'workforms', 'artindustry', 'art', 'artforms'], money: ['literacy', 'money', 'numbers', 'assets'], dict: ['dict'], watch: ['grokuniversity', 'learnaizero'], other: ['dreams'] };
+var TAB_BY_ID = { textbook: 'textbook', bizlist: 'business', appbiz: 'business', store: 'business', affiliate: 'business', traffic: 'business', digital: 'business', story: 'business', makefun: 'business', note: 'business', lifecycle: 'business', forms: 'business', business: 'business', pipeline: 'business', pioneers: 'business', rules: 'business', ideas: 'business', pending: 'business', art: 'art', artforms: 'art', demand: 'art', narrative: 'art', workforms: 'art', artindustry: 'art', literacy: 'money', money: 'money', numbers: 'money', assets: 'money', dict: 'dict', grokuniversity: 'watch', learnaizero: 'watch', notifyrelay: 'watch', dreams: 'other' };
+var TAB_ORDER = { textbook: ['textbook'], business: ['bizlist', 'appbiz', 'store', 'affiliate', 'traffic', 'digital', 'story', 'makefun', 'note', 'lifecycle', 'forms', 'business', 'pipeline', 'pioneers', 'rules', 'ideas', 'pending'], art: ['demand', 'narrative', 'workforms', 'artindustry', 'art', 'artforms'], money: ['literacy', 'money', 'numbers', 'assets'], dict: ['dict'], watch: ['grokuniversity', 'learnaizero', 'notifyrelay'], other: ['dreams'] };
 function secTab(sec){ return (sec && TAB_BY_ID[sec.id]) || 'other'; }
 function tabSections(t){
   var mine = {};
