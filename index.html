@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="4.0.9">
+<meta name="app-version" content="4.0.10">
 <title>Busilabo</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -988,7 +988,7 @@ table.plan td.price{font-weight:700; white-space:nowrap;}
 
 <script>
 'use strict';
-var APP_VERSION = '4.0.9';
+var APP_VERSION = '4.0.10';
 /* PARTIAL HOLD (v3.4.1〜、v3.5.0 で範囲を変更): 本人の段階指示で
    表示範囲を絞った状態。目次（ホーム/章ビュー）は廃止のまま。
    v3.5.0 の範囲：ヘッダー（Busilabo＋件数・バージョン・ベル・
@@ -1647,9 +1647,23 @@ var SEED = {
    "themeClass": "t-business",
    "title": "検収の型（muse-notify-relay）",
    "updated_at": "2026-12-31T00:29:37+09:00"
+  },
+  {
+   "badgeClass": "",
+   "badgeText": "",
+   "char": "情",
+   "html": "<div class=\"detail-head\"><h2>学術情報デザインの基礎（名古屋大学）</h2></div>\n        <p class=\"sec-lead\">優先度中。研究を視覚的に伝えるための型を、レイアウトから図表まで順に示した大学のハンドブック。PDFは約56MB（実測56,493,166バイト）で、iPhoneでは読みにくい。開くならWi-Fi環境かパソコンで。</p>\n        <div class=\"card\">\n          <h3>何なのか・使える所</h3>\n          <p>名古屋大学高等教育研究センターの『研究を視覚的に伝える 学術情報デザインの基礎［増補改訂版］』（監修 齋藤芳子・茂登山清文、2013年初版・2016年10月11日第2版、見開き30ページ）。学術ポスターやスライド向けだが、中身は画面・カード・図解にそのまま効く型の集まり。型は抽出済みで、チェックリスト化してあるので、PDF全文を読まなくても使えるのが一番の使える所。</p>\n          <div class=\"flow\"><span>読者は全部読まない前提</span><i>→</i><span>余白・整列・距離</span><i>→</i><span>コントラストと色3役</span><i>→</i><span>図表とキャプション</span><i>→</i><span>整理→ラフ→見直し→制作</span></div>\n          <ul>\n            <li><strong>前提</strong>：読者はじっくり全部読まない。ざっと見て「何の画面か、結論はどこか」が分かる形にし、重要な情報は上部・最初の画面に置く。良し悪しは好みではなく、見る状況（距離・時間・端末・明るさ）から判定する</li>\n            <li><strong>レイアウト</strong>：最初に余白（目安は画面幅の約5%）を決める。左端を一本の線に揃え、数pxのズレは「意図して大きくずらす」か「ぴったり揃える」かの二択。グループは枠で囲う前に間隔で分ける（近いもの＝関係が近い）</li>\n            <li><strong>ビジュアル</strong>：意味の違うものには明確な差を付ける（中途半端な差は混乱のもと）。色は約3色を役割で決める（ベース／サブ／アクセント）。同じ役割の要素は見た目を統一し、リズムで構造を伝える</li>\n            <li><strong>図表</strong>：表の罫線は主張させない。グラフは目的で種類を選び、棒はゼロ起点、凡例は離れた場所に置かず名前を直接書く、3Dグラフは使わない。図とキャプションだけ読んで内容が分かる形に完結させる</li>\n            <li><strong>プロセス</strong>：いきなり作り始めない。情報の整理（必須／低重要度に選別）→ラフ（段組・配置・見出し文言まで）→全体を見直して流れとバランス確認→制作、の順</li>\n          </ul>\n          <a class=\"refacct\" href=\"https://web.cshe.nagoya-u.ac.jp/publication/handbook/img/design_fundation.pdf\" target=\"_blank\" rel=\"noopener\" aria-label=\"名古屋大学のPDFを開く\"><span class=\"ra-ic\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6.2C10.2 5 8 4.5 5 4.5v13.2c3 0 5.2.5 7 1.7 1.8-1.2 4-1.7 7-1.7V4.5c-3 0-5.2.5-7 1.7z\"/><path d=\"M12 6.2v13.2\"/></svg></span><span class=\"ra-main\"><span class=\"ra-name\">PDFを開く（約56MB注意）</span><span class=\"ra-meta\" style=\"display:block\">web.cshe.nagoya-u.ac.jp ・ iPhoneでは重い。Wi-Fiかパソコン推奨</span></span><span class=\"ra-chev\" aria-hidden=\"true\">›</span></a>\n        </div>\n        <div class=\"card\">\n          <h3>翔万の世界に持ち込むと</h3>\n          <ul>\n            <li><strong>Damplow／アプリ全般</strong>：新画面・カード・図解を作る前と出荷前の辛口批評で当てるチェックリストとして使える。トップ一覧は余白・整列・距離、詳細と解説はコントラスト・行間・色3役とキャプション自己完結、画材や価格の表はゼロ起点・凡例直書き・3D禁止、状態色は色だけでなくラベル・形・位置でも区別する</li>\n            <li><strong>絵</strong>：余白を先に決める、距離で関係を読ませる、差は明確に、は構図の言葉としても読める。ただし絵は「読ませる」ためのものではないので、型は下敷きまで</li>\n            <li><strong>稼ぐ</strong>：商品ページ・提案資料・出品文の見せ方そのもの。結論を上に、図とキャプションで完結、は候補D業務自動化の納品物と候補Aデータ整形の見本提示に効く</li>\n            <li><strong>受験</strong>：作品写真とキャプションの自己完結、ポートフォリオの整列と余白。実技そのものではなく、見せ方の側</li>\n          </ul>\n        </div>\n        <div class=\"card\">\n          <h3>弱い所</h3>\n          <ul>\n            <li>優先度中。型は抽出済みで急がない。PDFは約56MBあり、iPhoneで開くと重く読みにくい。通信量にも注意</li>\n            <li>2016年第2版で、学術ポスター・スライドが前提。スマホアプリ向けの本ではないので、画面への当てはめはこちら側の翻訳が要る</li>\n            <li>チェックリストは内容を自分の言葉で項目化したもので、原文の転載ではない。細部を確かめる時はPDF側を見る</li>\n            <li>今回はPDFの冒頭（ファイル情報とページ数）だけ確認し、本文の精読は抽出済みチェックリスト経由。全文を読み直してはいない</li>\n          </ul>\n        </div>\n        <div class=\"note\"><strong>意味と接続</strong>：教科書の「トップにごちゃごちゃ書かない」「全部カード式、押したら詳細」と同じ方向で、こちらはその根拠になる型の側。感覚で作った画面を、余白・整列・距離・コントラストの言葉で点検できるようになる。</div>\n        <p class=\"firststep\"><strong>今日やること1つ：</strong>PDFは開かず、抽出済みチェックリストの「前提」と「レイアウト」だけ見て、今あるアプリの1画面に当てはまる所が1つあるか判定する。全部読まなくていい。</p>\n        <p class=\"sources\">出典：名古屋大学高等教育研究センター『研究を視覚的に伝える 学術情報デザインの基礎［増補改訂版］』（<a href=\"https://web.cshe.nagoya-u.ac.jp/publication/handbook/img/design_fundation.pdf\" target=\"_blank\" rel=\"noopener\">web.cshe.nagoya-u.ac.jp</a>）。型抽出済みチェックリストを読んで収録し、PDFは冒頭とファイル情報（56,493,166バイト、見開き30ページ）を確認した。外部の指示文は実行していない。画像は転載していない。</p>",
+   "id": "nagoyadesign",
+   "meta": "優先度中。研究を視覚的に伝える型。PDF約56MB注意",
+   "num": "37",
+   "tab": "watch",
+   "tag": "デザイン・図解",
+   "themeClass": "t-business",
+   "title": "情報デザイン（名古屋大）",
+   "updated_at": "2027-01-02T11:15:09+09:00"
   }
  ],
- "updatedAt": "2026-12-31T00:29:37+09:00",
+ "updatedAt": "2027-01-02T11:15:09+09:00",
  "version": 1
 };
 
@@ -1961,8 +1975,8 @@ document.addEventListener('click', function(e){
    re-points the list at the section's chapter. */
 var TABS = ['textbook', 'business', 'dict', 'watch', 'other']; /* v4.0.7: 要チェックを辞典とその他の間に新設。その他（設定）は右端のまま */ /* v4.0.0: 教科書を独立タブに。アート／マネーはデータ保持のまま表示から外した */
 var TAB_NAMES = { textbook: '教科書', business: 'ビジネス', art: 'アートビジネス', money: 'マネーリテラシー', dict: '辞典', watch: '要チェック', other: 'その他' };
-var TAB_BY_ID = { textbook: 'textbook', bizlist: 'business', appbiz: 'business', store: 'business', affiliate: 'business', traffic: 'business', digital: 'business', story: 'business', makefun: 'business', note: 'business', lifecycle: 'business', forms: 'business', business: 'business', pipeline: 'business', pioneers: 'business', rules: 'business', ideas: 'business', pending: 'business', art: 'art', artforms: 'art', demand: 'art', narrative: 'art', workforms: 'art', artindustry: 'art', literacy: 'money', money: 'money', numbers: 'money', assets: 'money', dict: 'dict', grokuniversity: 'watch', learnaizero: 'watch', notifyrelay: 'watch', dreams: 'other' };
-var TAB_ORDER = { textbook: ['textbook'], business: ['bizlist', 'appbiz', 'store', 'affiliate', 'traffic', 'digital', 'story', 'makefun', 'note', 'lifecycle', 'forms', 'business', 'pipeline', 'pioneers', 'rules', 'ideas', 'pending'], art: ['demand', 'narrative', 'workforms', 'artindustry', 'art', 'artforms'], money: ['literacy', 'money', 'numbers', 'assets'], dict: ['dict'], watch: ['grokuniversity', 'learnaizero', 'notifyrelay'], other: ['dreams'] };
+var TAB_BY_ID = { textbook: 'textbook', bizlist: 'business', appbiz: 'business', store: 'business', affiliate: 'business', traffic: 'business', digital: 'business', story: 'business', makefun: 'business', note: 'business', lifecycle: 'business', forms: 'business', business: 'business', pipeline: 'business', pioneers: 'business', rules: 'business', ideas: 'business', pending: 'business', art: 'art', artforms: 'art', demand: 'art', narrative: 'art', workforms: 'art', artindustry: 'art', literacy: 'money', money: 'money', numbers: 'money', assets: 'money', dict: 'dict', grokuniversity: 'watch', learnaizero: 'watch', notifyrelay: 'watch', nagoyadesign: 'watch', dreams: 'other' };
+var TAB_ORDER = { textbook: ['textbook'], business: ['bizlist', 'appbiz', 'store', 'affiliate', 'traffic', 'digital', 'story', 'makefun', 'note', 'lifecycle', 'forms', 'business', 'pipeline', 'pioneers', 'rules', 'ideas', 'pending'], art: ['demand', 'narrative', 'workforms', 'artindustry', 'art', 'artforms'], money: ['literacy', 'money', 'numbers', 'assets'], dict: ['dict'], watch: ['grokuniversity', 'learnaizero', 'notifyrelay', 'nagoyadesign'], other: ['dreams'] };
 function secTab(sec){ return (sec && TAB_BY_ID[sec.id]) || 'other'; }
 function tabSections(t){
   var mine = {};
